@@ -24,6 +24,7 @@ async function fetchElement(type, limit) {
         sprite = `
         <img class='object-sprite'
         src='${object_data.sprites.front_default}'
+        alt='${object_data.name}'
         loading='lazy'>`;
       }
       

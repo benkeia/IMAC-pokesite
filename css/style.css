@@ -21,8 +21,7 @@ main h1{
 .container{
     display: grid;
     max-width: 100%;
-    grid-template-columns: repeat(10, 1fr);
-    grid-template-rows: repeat(20, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     gap : 10px 10px
 }
 
