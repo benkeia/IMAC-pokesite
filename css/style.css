@@ -1,49 +1,62 @@
-@font-face {
-  font-family: "Public Sans";
-  src: 
-    local("Public Sans"),
-    url("../assets/fonts/PublicSans-VariableFont_wght.ttf"),
-    format("ttf");
-
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
+*{
+    box-sizing: border-box;
 }
 
-
 body{
-    font-family: "Public Sans", serif;
+    font-family: "Google Sans Flex", serif;
+    margin: 0;
 }
 
 main{
+    max-width: 75%;
     padding: 50px;
+    margin: auto;
 }
 
-.pokemon-container{
+main h1{
+    width: fit-content;
+    font-weight: 500;
+}
+
+.container{
     display: grid;
+    max-width: 100%;
     grid-template-columns: repeat(10, 1fr);
-    gap: 10px 10px;
+    grid-template-rows: repeat(20, 1fr);
+    gap : 10px 10px
 }
 
-.pokemon{
+.object{
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
+    row-gap: 10px;
 
+    overflow: hidden;
     padding: 10px;
-    background-color: rgb(246, 246, 246);
+    background-color: white;
     border: solid 1px rgb(216, 216, 216);
+    border-radius: 10px;
+
+    min-width: 96px;
 }
 
-.pokemon p{
+.object p{
     margin: 0;
     padding: 0;
     text-transform: capitalize;
 }
 
-.pokedex-number{
+.object-number{
     font-size: 10pt;
 }
 
-.pokemon-name{
-    font-weight: 900;
+.object-sprite{
+    align-self: center;
+}
+
+.object-name{
+    font-size: 12pt;
+    font-weight: normal;
+    align-self: flex-start;
 }
