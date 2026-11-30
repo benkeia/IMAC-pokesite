@@ -1,0 +1,19 @@
+.radar-chart {
+  background-color: aliceblue;
+  width: 100%;
+  max-width: 600px;
+  margin-inline: auto;
+}
+
+.radar-chart__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.radar-chart__grid {
+  fill: none;
+  stroke: #ccc;
+  stroke-width: 1;
+}
