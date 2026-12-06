@@ -116,15 +116,3 @@ function createRadarChart(svg, data, color = "#36a2eb", maxValue = 255) {
     svg.appendChild(circle);
   }
 }
-
-const data = [
-  { label: "PV", value: 160 },
-  { label: "Attaque", value: 110 },
-  { label: "Défense", value: 65 },
-  { label: "Vitesse", value: 30 },
-  { label: "Déf. Spé", value: 110 },
-  { label: "Atq. Spé", value: 65 },
-];
-
-const radarSvg = document.querySelector("#pokemon-radar");
-createRadarChart(radarSvg, data);

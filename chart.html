@@ -15,5 +15,21 @@
   </head>
   <body>
     <svg class="radar-chart" id="pokemon-radar"></svg>
+
+    <script>
+      window.addEventListener("DOMContentLoaded", () => {
+        const fakeData = [
+          { label: "PV", value: 160 },
+          { label: "Attaque", value: 110 },
+          { label: "Défense", value: 65 },
+          { label: "Vitesse", value: 30 },
+          { label: "Déf. Spé", value: 110 },
+          { label: "Atq. Spé", value: 65 },
+        ];
+
+        const svg = document.querySelector("#pokemon-radar");
+        createRadarChart(svg, fakeData, "#ee8130");
+      });
+    </script>
   </body>
 </html>
