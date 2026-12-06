@@ -5,8 +5,10 @@ function createRadarChart(container, data) {
   const numberOfAxes = data.length;
 
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-
+  svg.classList.add("radar-chart__svg");
   svg.setAttribute("viewBox", `0 0 ${size} ${size}`);
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", "Graphique radar des statistiques");
 
   container.appendChild(svg);
 
@@ -15,7 +17,7 @@ function createRadarChart(container, data) {
     const points = [];
 
     for (let i = 0; i < numberOfAxes; i++) {
-      const angle = (2 * Math.PI * i) / numberOfAxes;
+      const angle = (2 * Math.PI * i) / numberOfAxes - Math.PI / 2;
       const distance = radius * (level / 5);
 
       const x = center + distance * Math.cos(angle);
@@ -33,6 +35,22 @@ function createRadarChart(container, data) {
     polygon.classList.add("radar-chart__grid");
 
     svg.appendChild(polygon);
+  }
+
+  // Dessiner les axes depuis le centre
+  for (let i = 0; i < numberOfAxes; i++) {
+    const angle = (2 * Math.PI * i) / numberOfAxes - Math.PI / 2;
+    const x = center + radius * Math.cos(angle);
+    const y = center + radius * Math.sin(angle);
+
+    const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    line.setAttribute("x1", center);
+    line.setAttribute("y1", center);
+    line.setAttribute("x2", x);
+    line.setAttribute("y2", y);
+    line.classList.add("radar-chart__axis");
+
+    svg.appendChild(line);
   }
 }
 
