@@ -1,0 +1,50 @@
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  width: 100%;
+  padding: 1.5rem 3rem;
+  box-sizing: border-box;
+  border-bottom: solid #c4c4c4 1px;
+}
+
+header > span {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+header h1 {
+  margin: 0;
+  line-height: 1;
+  transform: translateY(-2px);
+  font-family: "Google Sans Flex", system-ui, sans-serif;
+  font-size: 32px;
+  font-weight: 456;
+  font-variation-settings:
+    "wdth" 58,
+    "GRAD" 46,
+    "ROND" 94;
+}
+
+header ul {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+header a {
+  display: inline-block;
+  line-height: 1;
+}
+
+header a {
+  text-decoration: none;
+  color: black;
+}

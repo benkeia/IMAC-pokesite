@@ -1,8 +1,9 @@
-body{
-    font-family: sans-serif;
+body {
+  font-family: sans-serif;
+  margin: auto;
 }
 
-p{
-    margin: 0;
-    padding: 0;
+p {
+  margin: 0;
+  padding: 0;
 }
