@@ -40,8 +40,82 @@ header ul {
 }
 
 header a {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   line-height: 1;
+  text-decoration: none;
+  color: inherit;
+  font-family: "Google Sans Flex", system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 456;
+  font-variation-settings:
+    "wdth" 58,
+    "GRAD" 46,
+    "ROND" 94;
+}
+
+.header-logo {
+  width: 42px;
+  height: 42px;
+  transform: rotate(17.5deg);
+}
+
+.nav-icon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.burger-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: #222;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+@media (max-width: 640px) {
+  header {
+    padding: 0.75rem 1rem;
+    row-gap: 0;
+  }
+
+  .burger-btn {
+    display: block;
+  }
+
+  header nav {
+    width: 100%;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition:
+      max-height 0.25s ease,
+      opacity 0.25s ease,
+      padding-top 0.25s ease;
+  }
+
+  header nav.is-open {
+    max-height: 200px;
+    opacity: 1;
+    padding-top: 0.75rem;
+  }
+
+  header ul {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+
+  header a {
+    width: 100%;
+    padding: 12px 0;
+    font-size: 18px;
+  }
 }
 
 header a {
