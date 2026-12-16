@@ -1,0 +1,10 @@
+#jeu{
+    background-color: FFBDA3;
+}
+
+.ecrit, #image, #propal{
+    margin: 0%;
+    padding: 0%;
+    border: 1cap;
+    border-color: black;
+}
