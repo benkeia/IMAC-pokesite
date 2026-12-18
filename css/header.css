@@ -10,10 +10,12 @@ header {
   border-bottom: solid #c4c4c4 1px;
 }
 
-header > span {
+.header-brand {
   display: flex;
   align-items: center;
   gap: 0.3rem;
+  text-decoration: none;
+  color: inherit;
 }
 
 header h1 {
@@ -39,7 +41,7 @@ header ul {
   padding: 0;
 }
 
-header a {
+header nav a {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -111,7 +113,7 @@ header a {
     gap: 4px;
   }
 
-  header a {
+  header nav a {
     width: 100%;
     padding: 12px 0;
     font-size: 18px;
