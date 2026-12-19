@@ -11,6 +11,13 @@ function afficherPokemon(pokemon, desc) {
   image.src = pokemon.sprites.other["official-artwork"].front_default;
   image.alt = pokemon.name;
 
+  const nomFrancais = desc.names.find(function (entree) {
+    return entree.language.name === "fr";
+  });
+
+  nom.textContent = nomFrancais ? nomFrancais.name : pokemon.name;
+
+  //eventuellement pouvoir permettre d'afficher les types en français
   pokemon.types.forEach(function (typePokemon) {
     const badge = document.createElement("span");
     badge.classList.add("type", "type-" + typePokemon.type.name);
@@ -59,4 +66,4 @@ async function chargerPokemon(nomPokemon) {
   }
 }
 
-chargerPokemon("889");
+chargerPokemon("890");
