@@ -11,7 +11,6 @@ function afficherPokemon(pokemon, desc) {
   image.src = pokemon.sprites.other["official-artwork"].front_default;
   image.alt = pokemon.name;
 
-  types.innerHTML = "";
   pokemon.types.forEach(function (typePokemon) {
     const badge = document.createElement("span");
     badge.classList.add("type", "type-" + typePokemon.type.name);
@@ -22,12 +21,22 @@ function afficherPokemon(pokemon, desc) {
   carte.dataset.type = pokemon.types[0].type.name;
 
   const entreeDescription = desc.flavor_text_entries.find(function (entree) {
-    return entree.language.name === "en";
+    return entree.language.name === "fr";
   });
 
   description.textContent = entreeDescription
     ? entreeDescription.flavor_text.replace(/[\n\f\r]/g, " ")
     : "Description indisponible.";
+
+  const statistiques = pokemon.stats.map(function (stat) {
+    return {
+      label: stat.stat.name,
+      value: stat.base_stat,
+    };
+  });
+
+  const svg = document.getElementById("pokemon-radar");
+  createRadarChart(svg, statistiques, "#ee8130");
 }
 
 async function chargerPokemon(nomPokemon) {
@@ -35,9 +44,6 @@ async function chargerPokemon(nomPokemon) {
     const reponsePokemon = await fetch(
       "https://pokeapi.co/api/v2/pokemon/" + nomPokemon
     );
-    if (!reponsePokemon.ok) {
-      throw new Error("Erreur PokéAPI Pokémon");
-    }
 
     const pokemon = await reponsePokemon.json();
     const reponseDesc = await fetch(pokemon.species.url);
@@ -48,10 +54,9 @@ async function chargerPokemon(nomPokemon) {
     const desc = await reponseDesc.json();
     afficherPokemon(pokemon, desc);
   }
-  catch (error) {
+  catch {
     description.textContent = "Impossible de charger les données du Pokémon.";
-    console.error("Impossible de charger le Pokémon");
   }
 }
 
-chargerPokemon("715");
+chargerPokemon("889");

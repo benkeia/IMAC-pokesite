@@ -4,24 +4,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Carte Pokémon</title>
+  <title>Detail pokemon</title>
+  <link rel="stylesheet" href="css/chart.css">
+  <script src="js/chart.js" defer></script>
   <link rel="stylesheet" href="css/pokemondetail.css">
   <script src="js/pokemondetail.js" defer></script>
 </head>
 
 <body>
-  <div class="carte" id="carte" data-type="fire">
+  <div class="carte" id="carte">
 
     <div class="entete"></div>
 
     <span class="numero" id="numero"></span>
 
-    <img class="pokemon" id="image" alt="">
+    <img class="pokemon" id="image">
 
     <div class="corps">
-      <h1 class="nom" id="nom">Chargement...</h1>
-      <div class="types" id="types"></div>
-      <p class="description" id="description">Chargement...</p>
+      <div class="infos-pokemon">
+        <h1 class="nom" id="nom">Chargement...</h1>
+
+        <div class="types" id="types"></div>
+
+        <p class="description" id="description">Chargement...</p>
+      </div>
+
+      <svg class="radar-chart" id="pokemon-radar"></svg>
 
     </div>
 
