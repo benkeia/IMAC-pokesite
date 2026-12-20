@@ -115,21 +115,43 @@ body {
   position: relative;
   width: 100%;
   min-height: 100vh;
+  overflow: hidden;
 }
 
 .entete {
   position: relative;
   height: 380px;
+  background: var(--base);
+}
+
+.entete::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
   background: linear-gradient(
     120deg,
     #dcdcdc 0 9%,
     var(--fonce) 9% 28%,
-    var(--base) 28% 100%
+    transparent 28%
   );
+}
+
+.type-icone {
+  position: absolute;
+  top: -40px;
+  left: 22%;
+  width: 460px;
+  opacity: 0.16;
+  transform: rotate(-15deg);
 }
 
 .numero {
   position: absolute;
+  z-index: 2;
   bottom: calc(50px - 0.16em);
   right: 28px;
   font-size: clamp(72px, 12vw, 225px);
@@ -253,6 +275,12 @@ body {
     height: 360px;
   }
 
+  .type-icone {
+    left: auto;
+    right: -50px;
+    width: 380px;
+  }
+
   .pokemon {
     top: 240px;
     width: min(65vw, 375px);
@@ -340,6 +368,12 @@ body {
 @media (max-width: 600px) {
   .entete {
     height: 345px;
+  }
+
+  .type-icone {
+    top: -30px;
+    right: -45px;
+    width: 320px;
   }
 
   .pokemon {

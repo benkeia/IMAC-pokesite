@@ -1,5 +1,6 @@
 const carte = document.getElementById("carte");
 const numero = document.getElementById("numero");
+const typeIcone = document.getElementById("type-icone");
 const image = document.getElementById("image");
 const nom = document.getElementById("nom");
 const types = document.getElementById("types");
@@ -93,6 +94,7 @@ function afficherPokemon(pokemon, desc) {
   });
 
   carte.dataset.type = pokemon.types[0].type.name;
+  typeIcone.src = "assets/icons/types/" + carte.dataset.type + ".svg";
 
   const numeroGen = desc.generation.name.replace("generation-", "").toUpperCase();
 
