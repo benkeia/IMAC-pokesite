@@ -92,15 +92,25 @@ function afficherPokemon(pokemon, desc) {
     ? entreeDescription.flavor_text.replace(/[\n\f\r]/g, " ")
     : "Description indisponible.";
 
+  const nomsStats = {
+    hp: "PV",
+    attack: "Attaque",
+    defense: "Défense",
+    "special-attack": "Atq. Spé",
+    "special-defense": "Déf. Spé",
+    speed: "Vitesse",
+  };
+
   const statistiques = pokemon.stats.map(function (stat) {
     return {
-      label: stat.stat.name,
+      label: nomsStats[stat.stat.name] || stat.stat.name,
       value: stat.base_stat,
     };
   });
 
   const svg = document.getElementById("pokemon-radar");
-  createRadarChart(svg, statistiques, "#ee8130");
+  const couleurType = getComputedStyle(carte).getPropertyValue("--base").trim();
+  createRadarChart(svg, statistiques, couleurType);
 
   chargerAttaques(pokemon);
 }
@@ -124,4 +134,6 @@ async function chargerPokemon(nomPokemon) {
   }
 }
 
-chargerPokemon("6");
+const params = new URLSearchParams(window.location.search);
+const idPokemon = params.get("id") || "6";
+chargerPokemon(idPokemon);
