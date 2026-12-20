@@ -7,6 +7,27 @@ const mesures = document.getElementById("mesures");
 const description = document.getElementById("description");
 const attaquesListe = document.getElementById("attaques-liste");
 
+const nomsTypes = {
+  normal: "Normal",
+  fire: "Feu",
+  water: "Eau",
+  electric: "Électrik",
+  grass: "Plante",
+  ice: "Glace",
+  fighting: "Combat",
+  poison: "Poison",
+  ground: "Sol",
+  flying: "Vol",
+  psychic: "Psy",
+  bug: "Insecte",
+  rock: "Roche",
+  ghost: "Spectre",
+  dragon: "Dragon",
+  dark: "Ténèbres",
+  steel: "Acier",
+  fairy: "Fée",
+};
+
 async function chargerAttaques(pokemon) {
   attaquesListe.innerHTML = "";
 
@@ -23,7 +44,7 @@ async function chargerAttaques(pokemon) {
 
       const typeAttaque = document.createElement("span");
       typeAttaque.classList.add("attaque-type", "type-" + attaque.type.name);
-      typeAttaque.textContent = attaque.type.name;
+      typeAttaque.textContent = nomsTypes[attaque.type.name] || attaque.type.name;
 
       const nomAttaque = document.createElement("strong");
       const nomFrancais = attaque.names.find(function (entree) {
@@ -67,7 +88,7 @@ function afficherPokemon(pokemon, desc) {
   pokemon.types.forEach(function (typePokemon) {
     const badge = document.createElement("li");
     badge.classList.add("type", "type-" + typePokemon.type.name);
-    badge.textContent = typePokemon.type.name;
+    badge.textContent = nomsTypes[typePokemon.type.name] || typePokemon.type.name;
     types.appendChild(badge);
   });
 

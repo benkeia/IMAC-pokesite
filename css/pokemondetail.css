@@ -178,6 +178,7 @@ body {
 
 .types {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   list-style: none;
   margin: 0;
@@ -234,8 +235,9 @@ body {
 }
 
 .attaque-type {
-  padding: 8px 12px;
-  border-radius: 4px;
+  padding: 6px 12px;
+  border-radius: 60px;
+  font-size: 15px;
   color: white;
   background: var(--base);
   text-align: center;
@@ -287,17 +289,8 @@ body {
     text-transform: capitalize;
   }
 
-  .types {
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
   .type {
-    padding: 7px 22px;
-    border-radius: 999px;
-    font-size: 0.875rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
+    font-size: 16px;
   }
 
   .mesures {
@@ -327,7 +320,7 @@ body {
   .attaque {
     width: 100%;
     max-width: 100%;
-    grid-template-columns: 90px minmax(0, 1fr);
+    grid-template-columns: 104px minmax(0, 1fr);
     gap: 8px 12px;
     padding: 10px;
   }
@@ -366,7 +359,7 @@ body {
   }
 
   .type {
-    font-size: 0.8125rem;
+    font-size: 15px;
   }
 
   .mesures {
