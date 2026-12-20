@@ -1,6 +1,6 @@
 body {
   min-height: 100vh;
-  font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+  font-family: "Google Sans Flex", system-ui, sans-serif;
 }
 
 .type-normal,
@@ -118,7 +118,8 @@ body {
 }
 
 .entete {
-  height: 180px;
+  position: relative;
+  height: 380px;
   background: linear-gradient(
     120deg,
     #dcdcdc 0 9%,
@@ -129,28 +130,33 @@ body {
 
 .numero {
   position: absolute;
-  top: 55px;
-  right: 20px;
-  font-size: 150px;
+  bottom: calc(50px - 0.16em);
+  right: 28px;
+  font-size: clamp(72px, 12vw, 225px);
   font-weight: 700;
-  line-height: 1;
+  line-height: 0.75;
   color: white;
 }
 
 .pokemon {
   position: absolute;
-  top: 150px;
+  top: 255px;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 40%;
-  max-width: 350px;
+  width: 38%;
+  max-width: 460px;
   height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
   z-index: 3;
 }
 
 .corps {
   position: relative;
+  z-index: 1;
   width: 100%;
+  margin-top: -35px;
+  border-radius: 35px 35px 0 0;
   background: white;
   padding: 75px 57px;
   display: grid;
@@ -200,11 +206,13 @@ body {
 .radar-chart {
   margin: 0;
   justify-self: end;
+  font-family: inherit;
 }
 
 .attaques {
-  margin-top: -150px;
+  margin-top: 32px;
 }
+
 
 .attaque {
   display: grid;
@@ -225,13 +233,85 @@ body {
   text-transform: uppercase;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
+  .carte {
+    min-height: 100dvh;
+  }
+
+  .entete {
+    height: 360px;
+  }
+
+  .pokemon {
+    top: 240px;
+    width: min(65vw, 375px);
+    max-width: 375px;
+  }
+
+  .numero {
+    z-index: 2;
+    bottom: -92px;
+    left: 40px;
+    right: auto;
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #8c8c8c;
+  }
+
   .corps {
     grid-template-columns: 1fr;
+    padding: 140px 40px 40px;
+    gap: 14px;
+  }
+
+  .infos-pokemon {
+    display: contents;
+  }
+
+  .nom {
+    margin: 0;
+    font-size: clamp(2rem, 1.5rem + 2.5vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: #111;
+    text-transform: capitalize;
+  }
+
+  .types {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .type {
+    padding: 7px 22px;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .mesures {
+    margin: 2px 0 0;
+    font-size: 0.95rem;
+    color: #666;
+  }
+
+  .description {
+    margin: 2px 0 4px;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: #222;
   }
 
   .radar-chart {
+    order: 1;
     justify-self: center;
+  }
+
+  .attaques {
+    order: 2;
+    margin-top: 8px;
   }
 
   .attaque {
@@ -254,67 +334,36 @@ body {
   }
 }
 
-@media (max-width: 768px) {
-  .numero {
-    top: 90px;
-    right: 20px;
-    font-size: 100px;
+@media (max-width: 600px) {
+  .entete {
+    height: 345px;
   }
 
   .pokemon {
-    top: 140px;
-    width: 50%;
-    max-width: 300px;
-  }
-
-  .attaques {
-    margin-top: 30px;
-  }
-}
-
-@media (max-width: 360px) {
-  .corps {
-    padding: 5% 10%;
-  }
-
-  .infos-pokemon {
-    display: contents;
-  }
-
-  .radar-chart {
-    order: 1;
-  }
-
-  .attaques {
-    order: 2;
-  }
-
-  .entete {
-    height: 140px;
+    top: 230px;
+    width: min(88vw, 355px);
+    max-width: 355px;
   }
 
   .numero {
-    top: 100px;
-    right: 15px;
-    font-size: 50px;
+    bottom: -82px;
+    left: 24px;
+    font-size: 1.35rem;
   }
 
-  .nom {
-    font-size: 22px;
-    margin-top: 58px;
+  .corps {
+    padding: 128px 24px 36px;
   }
 
   .type {
-    font-size: 17px;
+    font-size: 0.8125rem;
   }
 
   .mesures {
-    font-size: 15px;
-    margin-bottom: -30px;
+    font-size: 0.875rem;
   }
 
   .description {
-    font-size: 15px;
-    margin-bottom: 0px;
+    font-size: 0.95rem;
   }
 }

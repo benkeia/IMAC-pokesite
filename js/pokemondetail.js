@@ -32,25 +32,26 @@ async function chargerAttaques(pokemon) {
       nomAttaque.textContent = nomFrancais ? nomFrancais.name : attaque.name;
 
       const precision = document.createElement("span");
-      precision.textContent = "Précision : " + (attaque.accuracy === null ? "—" : attaque.accuracy + "%");
+      precision.textContent =
+        "Précision : " +
+        (attaque.accuracy === null ? "—" : attaque.accuracy + "%");
 
       const puissance = document.createElement("span");
-      puissance.textContent = "Puissance : " + (attaque.power === null ? "—" : attaque.power);
+      puissance.textContent =
+        "Puissance : " + (attaque.power === null ? "—" : attaque.power);
 
       ligne.append(typeAttaque, nomAttaque, precision, puissance);
       attaques.appendChild(ligne);
     }
-  }
-  catch {
+  } catch {
     const erreur = document.createElement("p");
     erreur.textContent = "Impossible de charger les attaques.";
     attaques.appendChild(erreur);
   }
 }
 
-
 function afficherPokemon(pokemon, desc) {
-  numero.textContent = "#" + pokemon.id;
+  numero.textContent = "#" + String(pokemon.id).padStart(4, "0");
   image.src = pokemon.sprites.other["official-artwork"].front_default;
   image.alt = pokemon.name;
 
@@ -69,13 +70,22 @@ function afficherPokemon(pokemon, desc) {
 
   carte.dataset.type = pokemon.types[0].type.name;
 
-  mesures.textContent = "Génération " + desc.generation.name + " / Taille : " + pokemon.height / 10 + " m / Poids : " + pokemon.weight / 10 + " kg";
+  mesures.textContent =
+    "Génération " +
+    desc.generation.name +
+    " / Taille : " +
+    pokemon.height / 10 +
+    " m / Poids : " +
+    pokemon.weight / 10 +
+    " kg";
 
   const entreeDescription = desc.flavor_text_entries.find(function (entree) {
     return entree.language.name === "fr";
   });
 
-  description.textContent = entreeDescription ? entreeDescription.flavor_text.replace(/[\n\f\r]/g, " ") : "Description indisponible.";
+  description.textContent = entreeDescription
+    ? entreeDescription.flavor_text.replace(/[\n\f\r]/g, " ")
+    : "Description indisponible.";
 
   const statistiques = pokemon.stats.map(function (stat) {
     return {
@@ -93,7 +103,7 @@ function afficherPokemon(pokemon, desc) {
 async function chargerPokemon(nomPokemon) {
   try {
     const reponsePokemon = await fetch(
-      "https://pokeapi.co/api/v2/pokemon/" + nomPokemon
+      "https://pokeapi.co/api/v2/pokemon/" + nomPokemon,
     );
 
     const pokemon = await reponsePokemon.json();
@@ -104,10 +114,9 @@ async function chargerPokemon(nomPokemon) {
 
     const desc = await reponseDesc.json();
     afficherPokemon(pokemon, desc);
-  }
-  catch {
+  } catch {
     description.textContent = "Impossible de charger les données du Pokémon.";
   }
 }
 
-chargerPokemon("1020");
+chargerPokemon("6");
