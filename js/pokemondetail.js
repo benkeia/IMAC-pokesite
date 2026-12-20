@@ -73,9 +73,11 @@ function afficherPokemon(pokemon, desc) {
 
   carte.dataset.type = pokemon.types[0].type.name;
 
+  const numeroGen = desc.generation.name.replace("generation-", "").toUpperCase();
+
   mesures.textContent =
     "Génération " +
-    desc.generation.name +
+    numeroGen +
     " / Taille : " +
     pokemon.height / 10 +
     " m / Poids : " +
