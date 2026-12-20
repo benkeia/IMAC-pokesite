@@ -1,29 +1,31 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Quel est ce pokémon</title>
-    <link rel="stylesheet" href="css\style.css" />
-    <script src="js/whosthat.js"></script>
-  </head>
-  <body>
-    <div id="jeu">    
-        <div id="boite1" class="ecrit">
-            <h1>Quel est ce Pokémon ?</h1>
-        </div>
-        <div id="image"> <var>url</var> </div>
-        <div id="reponse"   class="ecrit">
-            <h2>Réponses possibles :</h2>
-            <div id="propal">
-            <ul>
-                <li><var> nom1 </var></li>
-                <li><var> nom2 </var></li>
-                <li><var> nom3 </var></li>
-                <li><var> nom4 </var></li>
-            </ul>
-            </div>
-        </div>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quel est ce pokémon</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="whosthat" href="css/whosthat.css" />
+</head>
+
+<body>
+  <div id="jeu">
+    <div id="boite1" class="ecrit">
+      <h1>Quel est ce Pokémon ?</h1>
     </div>
-  </body>
+    <div id="image"> <img id="pokemon-img" alt="Silhouette du Pokémon" /> </div>
+    <div id="reponse" class="ecrit">
+      <h2>Réponses possibles :</h2>
+      <ul id="propal">
+        <li><button onclick="Vrai(this)" type="button">Nom 1</button></li>
+        <li><button onclick="Vrai(this)" type="button">Nom 2</button></li>
+        <li><button onclick="Vrai(this)" type="button">Nom 3</button></li>
+        <li><button onclick="Vrai(this)" type="button">Nom 4</button></li>
+      </ul>
+    </div>
+  </div>
+  <script src="js/whosthat.js"></script>
+</body>
+
 </html>
