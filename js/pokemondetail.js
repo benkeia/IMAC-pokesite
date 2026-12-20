@@ -7,7 +7,6 @@ const mesures = document.getElementById("mesures");
 const description = document.getElementById("description");
 const attaques = document.getElementById("attaques");
 
-
 async function chargerAttaques(pokemon) {
   attaques.innerHTML = "<h2>Attaques</h2>";
 
@@ -111,4 +110,4 @@ async function chargerPokemon(nomPokemon) {
   }
 }
 
-chargerPokemon("890");
+chargerPokemon("1020");
