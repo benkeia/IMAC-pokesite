@@ -5,10 +5,10 @@ const nom = document.getElementById("nom");
 const types = document.getElementById("types");
 const mesures = document.getElementById("mesures");
 const description = document.getElementById("description");
-const attaques = document.getElementById("attaques");
+const attaquesListe = document.getElementById("attaques-liste");
 
 async function chargerAttaques(pokemon) {
-  attaques.innerHTML = "<h2>Attaques</h2>";
+  attaquesListe.innerHTML = "";
 
   try {
     for (const entree of pokemon.moves) {
@@ -18,7 +18,7 @@ async function chargerAttaques(pokemon) {
       }
 
       const attaque = await reponse.json();
-      const ligne = document.createElement("div");
+      const ligne = document.createElement("li");
       ligne.classList.add("attaque");
 
       const typeAttaque = document.createElement("span");
@@ -41,28 +41,31 @@ async function chargerAttaques(pokemon) {
         "Puissance : " + (attaque.power === null ? "—" : attaque.power);
 
       ligne.append(typeAttaque, nomAttaque, precision, puissance);
-      attaques.appendChild(ligne);
+      attaquesListe.appendChild(ligne);
     }
   } catch {
-    const erreur = document.createElement("p");
+    const erreur = document.createElement("li");
     erreur.textContent = "Impossible de charger les attaques.";
-    attaques.appendChild(erreur);
+    attaquesListe.appendChild(erreur);
   }
 }
 
 function afficherPokemon(pokemon, desc) {
   numero.textContent = "#" + String(pokemon.id).padStart(4, "0");
   image.src = pokemon.sprites.other["official-artwork"].front_default;
-  image.alt = pokemon.name;
 
   const nomFrancais = desc.names.find(function (entree) {
     return entree.language.name === "fr";
   });
+  const nomAffiche = nomFrancais ? nomFrancais.name : pokemon.name;
 
-  nom.textContent = nomFrancais ? nomFrancais.name : pokemon.name;
+  nom.textContent = nomAffiche;
+  image.alt = nomAffiche;
+  document.title = nomAffiche + " - Pokésite";
 
+  types.innerHTML = "";
   pokemon.types.forEach(function (typePokemon) {
-    const badge = document.createElement("span");
+    const badge = document.createElement("li");
     badge.classList.add("type", "type-" + typePokemon.type.name);
     badge.textContent = typePokemon.type.name;
     types.appendChild(badge);

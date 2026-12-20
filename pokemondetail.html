@@ -29,7 +29,7 @@
     <header>
       <a href="index.html" class="header-brand">
         <img src="assets/icons/logo/pokeball_logo.svg" alt="" />
-        <h1>pokésite</h1>
+        <span>pokésite</span>
       </a>
       <button class="burger-btn" aria-label="Menu" aria-expanded="false">
         ☰
@@ -65,28 +65,32 @@
         </ul>
       </nav>
     </header>
-    <div class="carte" id="carte">
+
+    <main class="carte" id="carte">
       <div class="entete">
-        <span class="numero" id="numero"></span>
+        <p class="numero" id="numero"></p>
       </div>
 
-      <img class="pokemon" id="image" />
+      <img class="pokemon" id="image" alt="" />
 
       <div class="corps">
-        <div class="infos-pokemon">
+        <section class="infos-pokemon">
           <h1 class="nom" id="nom">Chargement...</h1>
 
-          <div class="types" id="types"></div>
+          <ul class="types" id="types"></ul>
 
-          <div class="mesures" id="mesures"></div>
+          <p class="mesures" id="mesures"></p>
 
           <p class="description" id="description">Chargement...</p>
 
-          <section class="attaques" id="attaques"></section>
-        </div>
+          <section class="attaques" id="attaques">
+            <h2>Attaques</h2>
+            <ul class="attaques-liste" id="attaques-liste"></ul>
+          </section>
+        </section>
 
         <svg class="radar-chart" id="pokemon-radar"></svg>
       </div>
-    </div>
+    </main>
   </body>
 </html>
