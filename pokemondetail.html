@@ -1,42 +1,86 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Détail Pokémon</title>
+    <link
+      rel="icon"
+      type="image/png"
+      href="assets/icons/favicon/pikachu-walk-0.png"
+    />
+    <script src="js/favicon.js" defer></script>
+    <link rel="stylesheet" href="css/chart.css" />
+    <script src="js/chart.js" defer></script>
+    <link rel="stylesheet" href="css/pokemondetail.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/header.css" />
+    <script src="js/pokemondetail.js" defer></script>
+    <script src="js/header.js" defer></script>
+  </head>
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Détail Pokémon</title>
-  <link rel="stylesheet" href="css/chart.css">
-  <script src="js/chart.js" defer></script>
-  <link rel="stylesheet" href="css/pokemondetail.css">
-  <script src="js/pokemondetail.js" defer></script>
-</head>
+  <body>
+    <header>
+      <a href="index.html" class="header-brand">
+        <img src="assets/icons/logo/pokeball_logo.svg" alt="" />
+        <h1>pokésite</h1>
+      </a>
+      <button class="burger-btn" aria-label="Menu" aria-expanded="false">
+        ☰
+      </button>
+      <nav>
+        <ul>
+          <li>
+            <a href="index.html">
+              <img
+                src="assets/icons/header/pokedex.svg"
+                alt=""
+                class="nav-icon"
+              />
+              Pokédex
+            </a>
+          </li>
+          <li>
+            <a href="berries.html">
+              <img
+                src="assets/icons/header/objets.svg"
+                alt=""
+                class="nav-icon"
+              />
+              Objets
+            </a>
+          </li>
+          <li>
+            <a href="whosthat.html">
+              <img src="assets/icons/header/quiz.svg" alt="" class="nav-icon" />
+              Quel est ce Pokémon ?
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <div class="carte" id="carte">
+      <div class="entete"></div>
 
-<body>
-  <div class="carte" id="carte">
+      <span class="numero" id="numero"></span>
 
-    <div class="entete"></div>
+      <img class="pokemon" id="image" />
 
-    <span class="numero" id="numero"></span>
+      <div class="corps">
+        <div class="infos-pokemon">
+          <h1 class="nom" id="nom">Chargement...</h1>
 
-    <img class="pokemon" id="image">
+          <div class="types" id="types"></div>
 
-    <div class="corps">
-      <div class="infos-pokemon">
-        <h1 class="nom" id="nom">Chargement...</h1>
+          <div class="mesures" id="mesures"></div>
 
-        <div class="types" id="types"></div>
+          <p class="description" id="description">Chargement...</p>
 
-        <div class="mesures" id="mesures"></div>
+          <section class="attaques" id="attaques"></section>
+        </div>
 
-        <p class="description" id="description">Chargement...</p>
-
-        <section class="attaques" id="attaques"></section>
+        <svg class="radar-chart" id="pokemon-radar"></svg>
       </div>
-
-      <svg class="radar-chart" id="pokemon-radar"></svg>
     </div>
-
-  </div>
-</body>
-
+  </body>
 </html>
