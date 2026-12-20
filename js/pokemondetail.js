@@ -1,0 +1,113 @@
+const carte = document.getElementById("carte");
+const numero = document.getElementById("numero");
+const image = document.getElementById("image");
+const nom = document.getElementById("nom");
+const types = document.getElementById("types");
+const mesures = document.getElementById("mesures");
+const description = document.getElementById("description");
+const attaques = document.getElementById("attaques");
+
+async function chargerAttaques(pokemon) {
+  attaques.innerHTML = "<h2>Attaques</h2>";
+
+  try {
+    for (const entree of pokemon.moves) {
+      const reponse = await fetch(entree.move.url);
+      if (!reponse.ok) {
+        throw new Error("Erreur PokéAPI attaque");
+      }
+
+      const attaque = await reponse.json();
+      const ligne = document.createElement("div");
+      ligne.classList.add("attaque");
+
+      const typeAttaque = document.createElement("span");
+      typeAttaque.classList.add("attaque-type", "type-" + attaque.type.name);
+      typeAttaque.textContent = attaque.type.name;
+
+      const nomAttaque = document.createElement("strong");
+      const nomFrancais = attaque.names.find(function (entree) {
+        return entree.language.name === "fr";
+      });
+      nomAttaque.textContent = nomFrancais ? nomFrancais.name : attaque.name;
+
+      const precision = document.createElement("span");
+      precision.textContent = "Précision : " + (attaque.accuracy === null ? "—" : attaque.accuracy + "%");
+
+      const puissance = document.createElement("span");
+      puissance.textContent = "Puissance : " + (attaque.power === null ? "—" : attaque.power);
+
+      ligne.append(typeAttaque, nomAttaque, precision, puissance);
+      attaques.appendChild(ligne);
+    }
+  }
+  catch {
+    const erreur = document.createElement("p");
+    erreur.textContent = "Impossible de charger les attaques.";
+    attaques.appendChild(erreur);
+  }
+}
+
+
+function afficherPokemon(pokemon, desc) {
+  numero.textContent = "#" + pokemon.id;
+  image.src = pokemon.sprites.other["official-artwork"].front_default;
+  image.alt = pokemon.name;
+
+  const nomFrancais = desc.names.find(function (entree) {
+    return entree.language.name === "fr";
+  });
+
+  nom.textContent = nomFrancais ? nomFrancais.name : pokemon.name;
+
+  pokemon.types.forEach(function (typePokemon) {
+    const badge = document.createElement("span");
+    badge.classList.add("type", "type-" + typePokemon.type.name);
+    badge.textContent = typePokemon.type.name;
+    types.appendChild(badge);
+  });
+
+  carte.dataset.type = pokemon.types[0].type.name;
+
+  mesures.textContent = "Génération " + desc.generation.name + " / Taille : " + pokemon.height / 10 + " m / Poids : " + pokemon.weight / 10 + " kg";
+
+  const entreeDescription = desc.flavor_text_entries.find(function (entree) {
+    return entree.language.name === "fr";
+  });
+
+  description.textContent = entreeDescription ? entreeDescription.flavor_text.replace(/[\n\f\r]/g, " ") : "Description indisponible.";
+
+  const statistiques = pokemon.stats.map(function (stat) {
+    return {
+      label: stat.stat.name,
+      value: stat.base_stat,
+    };
+  });
+
+  const svg = document.getElementById("pokemon-radar");
+  createRadarChart(svg, statistiques, "#ee8130");
+
+  chargerAttaques(pokemon);
+}
+
+async function chargerPokemon(nomPokemon) {
+  try {
+    const reponsePokemon = await fetch(
+      "https://pokeapi.co/api/v2/pokemon/" + nomPokemon
+    );
+
+    const pokemon = await reponsePokemon.json();
+    const reponseDesc = await fetch(pokemon.species.url);
+    if (!reponseDesc.ok) {
+      throw new Error("Erreur PokéAPI description");
+    }
+
+    const desc = await reponseDesc.json();
+    afficherPokemon(pokemon, desc);
+  }
+  catch {
+    description.textContent = "Impossible de charger les données du Pokémon.";
+  }
+}
+
+chargerPokemon("1020");

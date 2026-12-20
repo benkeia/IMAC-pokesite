@@ -1,0 +1,325 @@
+ * {
+   box-sizing: border-box;
+   margin: 0;
+   padding: 0;
+ }
+
+ body {
+   min-height: 100vh;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+ }
+
+ .type-normal,
+ [data-type="normal"] {
+   --base: #a8a77a;
+   --fonce: #8a8960;
+ }
+
+ .type-fire,
+ [data-type="fire"] {
+   --base: #fb7648;
+   --fonce: #d9442a;
+ }
+
+ .type-water,
+ [data-type="water"] {
+   --base: #6390f0;
+   --fonce: #3d6fd6;
+ }
+
+ .type-electric,
+ [data-type="electric"] {
+   --base: #f7d02c;
+   --fonce: #d9b100;
+ }
+
+ .type-grass,
+ [data-type="grass"] {
+   --base: #7ac74c;
+   --fonce: #4fa02a;
+ }
+
+ .type-ice,
+ [data-type="ice"] {
+   --base: #96d9d6;
+   --fonce: #5fb8b4;
+ }
+
+ .type-fighting,
+ [data-type="fighting"] {
+   --base: #c22e28;
+   --fonce: #9a1f1a;
+ }
+
+ .type-poison,
+ [data-type="poison"] {
+   --base: #a33ea1;
+   --fonce: #7d2a7b;
+ }
+
+ .type-ground,
+ [data-type="ground"] {
+   --base: #e2bf65;
+   --fonce: #c49a3a;
+ }
+
+ .type-flying,
+ [data-type="flying"] {
+   --base: #a98ff3;
+   --fonce: #7f66d6;
+ }
+
+ .type-psychic,
+ [data-type="psychic"] {
+   --base: #f95587;
+   --fonce: #d93a6b;
+ }
+
+ .type-bug,
+ [data-type="bug"] {
+   --base: #a6b91a;
+   --fonce: #82920f;
+ }
+
+ .type-rock,
+ [data-type="rock"] {
+   --base: #b6a136;
+   --fonce: #928024;
+ }
+
+ .type-ghost,
+ [data-type="ghost"] {
+   --base: #735797;
+   --fonce: #573f78;
+ }
+
+ .type-dragon,
+ [data-type="dragon"] {
+   --base: #6f35fc;
+   --fonce: #5222d4;
+ }
+
+ .type-dark,
+ [data-type="dark"] {
+   --base: #705746;
+   --fonce: #4f3d31;
+ }
+
+ .type-steel,
+ [data-type="steel"] {
+   --base: #b7b7ce;
+   --fonce: #9494b0;
+ }
+
+ .type-fairy,
+ [data-type="fairy"] {
+   --base: #d685ad;
+   --fonce: #bb6a93;
+ }
+
+ .carte {
+   position: relative;
+   width: 100%;
+   min-height: 100vh;
+ }
+
+ .entete {
+   height: 180px;
+   background: linear-gradient(120deg, #dcdcdc 0 9%, var(--fonce) 9% 28%, var(--base) 28% 100%);
+ }
+
+ .numero {
+   position: absolute;
+   top: 55px;
+   right: 20px;
+   font-size: 150px;
+   font-weight: 700;
+   line-height: 1;
+   color: white;
+ }
+
+ .pokemon {
+   position: absolute;
+   top: 150px;
+   left: 50%;
+   transform: translate(-50%, -50%);
+   width: 40%;
+   max-width: 350px;
+   height: auto;
+   z-index: 3;
+ }
+
+ .corps {
+   position: relative;
+   width: 100%;
+   background: white;
+   padding: 75px 57px;
+   display: grid;
+   grid-template-columns: minmax(0, 1fr) 460px;
+   gap: 20px;
+   align-items: start;
+ }
+
+ .infos-pokemon {
+   min-width: 0;
+ }
+
+ .nom {
+   font-size: 40px;
+   font-weight: 700;
+   margin-bottom: 10px;
+   text-transform: uppercase;
+ }
+
+ .types {
+   display: flex;
+   gap: 10px;
+ }
+
+ .mesures {
+   margin-top: 15px;
+   font-size: 16px;
+   color: #555;
+ }
+
+ .type {
+   padding: 6px 18px;
+   border-radius: 60px;
+   font-size: 20px;
+   color: white;
+   background: var(--base);
+   text-transform: uppercase;
+ }
+
+ .description {
+   margin-top: 40px;
+   font-size: 18px;
+   max-width: 700px;
+   margin-bottom: 20px
+ }
+
+ .radar-chart {
+   margin: 0;
+   justify-self: end;
+ }
+
+ .attaques {
+   margin-top: -150px;
+ }
+
+ .attaque {
+   display: grid;
+   grid-template-columns: 110px 1fr auto auto;
+   align-items: center;
+   gap: 15px;
+   padding: 12px;
+   border-bottom: 1px solid #ddd;
+   max-width: 550px;
+ }
+
+ .attaque-type {
+   padding: 8px 12px;
+   border-radius: 4px;
+   color: white;
+   background: var(--base);
+   text-align: center;
+   text-transform: uppercase;
+ }
+
+
+ @media (max-width: 900px) {
+   .corps {
+     grid-template-columns: 1fr;
+   }
+
+   .radar-chart {
+     justify-self: center;
+   }
+
+   .attaque {
+     width: 100%;
+     max-width: 100%;
+     grid-template-columns: 90px minmax(0, 1fr);
+     gap: 8px 12px;
+     padding: 10px;
+   }
+
+   .attaque-type {
+     grid-column: 1;
+     grid-row: 1 / span 3;
+   }
+
+   .attaque strong {
+     grid-column: 2;
+     grid-row: 1;
+     overflow-wrap: anywhere;
+   }
+ }
+
+ @media (max-width: 768px) {
+   .numero {
+     top: 90px;
+     right: 20px;
+     font-size: 100px;
+   }
+
+   .pokemon {
+     top: 140px;
+     width: 50%;
+     max-width: 300px;
+   }
+
+   .attaques {
+     margin-top: 30px;
+   }
+ }
+
+ @media (max-width: 360px) {
+   .corps {
+     padding: 5% 10%;
+   }
+
+   .infos-pokemon {
+     display: contents;
+   }
+
+   .radar-chart {
+     order: 1;
+   }
+
+   .attaques {
+     order: 2;
+   }
+
+   .entete {
+     height: 140px;
+   }
+
+   .numero {
+     top: 100px;
+     right: 15px;
+     font-size: 50px;
+   }
+
+   .nom {
+     font-size: 22px;
+     margin-top: 58px;
+   }
+
+   .type {
+     font-size: 17px;
+   }
+
+   .mesures {
+     font-size: 15px;
+     margin-bottom: -30px;
+   }
+
+   .description {
+     font-size: 15px;
+     margin-bottom: 0px;
+   }
+ }
