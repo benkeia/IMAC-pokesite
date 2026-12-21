@@ -81,7 +81,7 @@ header nav a {
   padding: 4px 8px;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 960px) {
   header {
     padding: 0.75rem 1rem;
     row-gap: 0;
