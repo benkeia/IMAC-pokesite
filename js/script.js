@@ -1,48 +1,34 @@
+const container = document.querySelector(".container");
 
-let container = document.querySelector(".container");
-
-
-// récupère tous les éléments d'un type donné (ne fonctionne pas pour certains types)
+// Récupère la liste des Pokémon en un seul appel API
 async function fetchElement(type, limit) {
-  const url = 'https://pokeapi.co/api/v2/' + type + '/?limit=' + limit;
-  const options = {method: 'GET', };
+  const url = "https://pokeapi.co/api/v2/" + type + "/?limit=" + limit;
 
   try {
-    const response = await fetch(url, options);
+    const response = await fetch(url);
     const data = await response.json();
 
-    console.log(data);
-    
-    // boucle pour afficher le nom des éléments à l'écran
-    for(const element of data.results){
-      let sprite = '';
-      const new_response = await fetch(element.url, options);
-      const object_data = await new_response.json();
+    let html = "";
+    for (const element of data.results) {
+      const id = element.url.split("/").filter(Boolean).pop();
+      const sprite =
+        type === "pokemon"
+          ? `<img class="object-sprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png" alt="${element.name}" loading="lazy">`
+          : "";
 
-      //affiche un sprite si on demande la liste des pokémons
-      if(type == "pokemon"){
-        sprite = `
-        <img class='object-sprite'
-        src='${object_data.sprites.front_default}'
-        alt='${object_data.name}'
-        loading='lazy'>`;
-      }
-      
-      container.innerHTML += `
-      <div class='object'>
-      <p class='object-number'>No. ${object_data.id}</p>
-        ${sprite}
-        <p class='object-name'>${object_data.name}</p>
-        </div>
-        `;
+      html += `
+        <a class="object" href="pokemondetail.html?id=${id}">
+          <p class="object-number">No. ${id}</p>
+          ${sprite}
+          <p class="object-name">${element.name}</p>
+        </a>
+      `;
+    }
 
-        console.log(object_data);
-      }
-      
+    container.innerHTML = html;
   } catch (error) {
     console.error(error);
   }
 }
 
-// on fetch des pokémons
-fetchElement("pokemon", 200);
+fetchElement("pokemon", 1025);
