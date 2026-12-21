@@ -1,12 +1,44 @@
-main {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  max-width: 1100px;
-  padding: 32px 20px 64px;
-  margin: 0 auto;
+:root {
+    --type-normal:   #a8a77a;
+    --type-fire:     #ee8130;
+    --type-water:    #6390f0;
+    --type-electric: #f7d02c;
+    --type-grass:    #7ac74c;
+    --type-ice:      #96d9d6;
+    --type-fighting: #c22e28;
+    --type-poison:   #a33ea1;
+    --type-ground:   #e2bf65;
+    --type-flying:   #a98ff3;
+    --type-psychic:  #f95587;
+    --type-bug:      #a6b91a;
+    --type-rock:     #b6a136;
+    --type-ghost:    #735797;
+    --type-dragon:   #6f35fc;
+    --type-dark:     #705746;
+    --type-steel:    #b7b7ce;
+    --type-fairy:    #d685ad;
 }
 
+.type-normal   { --base: var(--type-normal); }
+.type-fire     { --base: var(--type-fire); }
+.type-water    { --base: var(--type-water); }
+.type-electric { --base: var(--type-electric); }
+.type-grass    { --base: var(--type-grass); }
+.type-ice      { --base: var(--type-ice); }
+.type-fighting { --base: var(--type-fighting); }
+.type-poison   { --base: var(--type-poison); }
+.type-ground   { --base: var(--type-ground); }
+.type-flying   { --base: var(--type-flying); }
+.type-psychic  { --base: var(--type-psychic); }
+.type-bug      { --base: var(--type-bug); }
+.type-rock     { --base: var(--type-rock); }
+.type-ghost    { --base: var(--type-ghost); }
+.type-dragon   { --base: var(--type-dragon); }
+.type-dark     { --base: var(--type-dark); }
+.type-steel    { --base: var(--type-steel); }
+.type-fairy    { --base: var(--type-fairy); }
+  
+  
 main h1 {
   width: fit-content;
   color: #000;
@@ -40,6 +72,47 @@ main h1 {
   text-decoration: none;
   color: inherit;
   transition: border-color 0.15s ease;
+}
+
+.layout{
+    display: flex;
+    align-self: flex-end;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+#grid{
+    width: 18px;
+    height: 18px;
+}
+
+#list{
+    width: 18px;
+    height: 18px;
+}
+
+
+.container{
+    display: grid;
+    max-width: 100%;
+    grid-template-columns: repeat(5, 1fr);
+    gap : 10px 10px
+}
+
+.object{
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    row-gap: 10px;
+
+    overflow: hidden;
+    padding: 10px;
+    background-color: white;
+    border: solid 1px rgb(216, 216, 216);
+    border-radius: 10px;
+
+    min-width: 96px;
 }
 
 .object:hover {
@@ -76,7 +149,40 @@ main h1 {
     "wdth" 80,
     "GRAD" 46,
     "ROND" 94;
-  align-self: flex-start;
+}
+
+.object-info{
+    display: flex;
+    flex-direction: row;
+
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.object-types{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+[class^="type"]{
+    padding: 4px 6px;
+    margin: 0;
+    border-radius: 8px;
+    
+    background-color: var(--base);
+    color: white;
+    
+    font-size: 10pt;
+    font-family: "Google Sans Flex";
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    font-variation-settings:
+        "wdth" 58,
+        "GRAD" 46,
+        "ROND" 94;
 }
 
 @media (max-width: 480px) {
