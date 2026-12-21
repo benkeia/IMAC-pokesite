@@ -9,7 +9,7 @@ async function afficherPokemon() {
     const response = await fetch(url);
     const liste = await response.json();
 
-    // phase 1 : les cartes, immédiatement
+    // affichage des fiches
     let html = "";
     for (const element of liste.results) {
       const id = element.url.split("/").filter(Boolean).pop();
@@ -31,7 +31,7 @@ async function afficherPokemon() {
     }
     container.insertAdjacentHTML("beforeend", html);
 
-    // phase 2 : les fiches, pour récupérer les types
+    // les types prennent plus de temps pour s'afficher -> requête asynchrone à part
     const reponses = await Promise.all(liste.results.map(el => fetch(el.url)));
     const pokemons = await Promise.all(reponses.map(r => r.json()));
 
