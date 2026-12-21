@@ -15,11 +15,11 @@ const url = `https://pokeapi.co/api/v2/pokemon/${pokemon}`;
 const options = { method: 'GET' };
 
 async function getpokename(id) {
-  const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${id}`);
-  const data = await response.json()
+  const response = await fetch(`https://pokeapi.co/api/v2/pokemon-species/${id}`);
+  const data = await response.json();
+  const nomFr = data.names.find((n) => n.language.name === "fr");
 
-  return data.name
-
+  return nomFr ? nomFr.name : data.name;
 }
 
 async function SpritePokemon() {
@@ -50,14 +50,19 @@ async function SpritePokemon() {
 }
 
 function Vrai(boutton) {
+  document.querySelector("#pokemon-img").style.filter = "brightness(1)";
   if (boutton.textContent == bonnerep) {
     console.log("bonne réponse");
-    boutton.style.backgroundColor = "#82FF2E"
+    boutton.style.backgroundColor = "#2ecc71";
+    boutton.style.borderColor = "#2ecc71";
+    boutton.style.color = "white";
     document.querySelector("#comment").textContent = `Bien joué, c'est la bonne réponse`
   }
   else {
     console.log("mauvaise reponse")
-    boutton.style.backgroundColor = "#EB0800"
+    boutton.style.backgroundColor = "#c81e32";
+    boutton.style.borderColor = "#c81e32";
+    boutton.style.color = "white";
     document.querySelector("#comment").textContent = `Dommage! C'était ${bonnerep}, réessaie dans quelques instants`
   }
   setTimeout(() => {
