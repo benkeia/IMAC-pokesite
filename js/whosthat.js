@@ -1,5 +1,4 @@
 let pokemon = Math.floor((Math.random() * 151));
-
 let id1 = Math.floor((Math.random() * 151) + 1);
 let id2 = Math.floor((Math.random() * 151) + 1);
 let id3 = Math.floor((Math.random() * 151) + 1);
@@ -31,6 +30,7 @@ async function SpritePokemon() {
   const nom3 = await getpokename(id3)
 
   const propositions = [bonnerep, nom1, nom2, nom3];
+  propositions.sort(() => Math.random() - 0.5)
   console.log(propositions)
 
   const boutons = document.querySelectorAll("#propal button");
@@ -44,15 +44,17 @@ async function SpritePokemon() {
 function Vrai(boutton) {
   if (boutton.textContent == bonnerep) {
     console.log("bonne réponse");
-    boutton.style.backgroundColor = "green"
+    boutton.style.backgroundColor = "#82FF2E"
+    document.querySelector("#comment").textContent = `Bien joué, c'est la bonne réponse`
   }
   else {
     console.log("mauvaise reponse")
-    boutton.style.backgroundColor = "red"
+    boutton.style.backgroundColor = "#EB0800"
+    document.querySelector("#comment").textContent = `Dommage! C'était ${bonnerep}, réessaies dans quelques instants`
   }
   setTimeout(() => {
     location.reload();
-  }, 5000);
+  }, 3000);
 }
 
 SpritePokemon();
