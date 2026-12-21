@@ -1,87 +1,91 @@
-*{
-    box-sizing: border-box;
+main {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1100px;
+  padding: 32px 20px 64px;
+  margin: 0 auto;
 }
 
-body{
-    font-family: "Google Sans Flex", serif;
-    margin: 0;
+main h1 {
+  width: fit-content;
+  color: #000;
+  font-size: 32px;
+  font-weight: 456;
+  font-variation-settings:
+    "wdth" 58,
+    "GRAD" 46,
+    "ROND" 94;
+  align-self: center;
+  margin: 24px 0 40px;
 }
 
-main{
-    display: flex;
-    flex-direction: column;
-    max-width: 75%;
-    padding: 50px;
-    margin: auto;
+.container {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
 }
 
-main h1{
-    width: fit-content;
-    color: #000;
-    font-size: 30.02px;
-    font-style: normal;
-    font-weight: 456;
-    line-height: normal;
-    font-stretch: 58%;
-    font-variation-settings: "GRAD" 46, "ROND" 94, "slnt" 0;
-    align-self: center;
-    margin: 100px 0;
+.object {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  row-gap: 8px;
+  overflow: hidden;
+  padding: 12px;
+  background-color: white;
+  border: solid 1px rgb(216, 216, 216);
+  border-radius: 10px;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s ease;
 }
 
-.container{
-    display: grid;
-    max-width: 100%;
-    grid-template-columns: repeat(5, 1fr);
-    gap : 10px 10px
+.object:hover {
+  border-color: #c81e32;
 }
 
-.object{
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    row-gap: 10px;
-
-    overflow: hidden;
-    padding: 10px;
-    background-color: white;
-    border: solid 1px rgb(216, 216, 216);
-    border-radius: 10px;
-
-    min-width: 96px;
+.object p {
+  margin: 0;
+  padding: 0;
+  text-transform: capitalize;
 }
 
-.object p{
-    margin: 0;
-    padding: 0;
-    text-transform: capitalize;
+.object-number {
+  font-size: 10pt;
+  color: #666;
+  font-variation-settings:
+    "wdth" 58,
+    "GRAD" 46,
+    "ROND" 94;
+  align-self: flex-start;
 }
 
-.object-number{
-    font-size: 10pt;
-    color: #000;
-    font-family: "Google Sans Flex";
-    font-style: normal;
-    font-weight: 300;
-    line-height: normal;
-    font-weight: normal;
-    align-self: flex-start;
-    font-stretch: 58%;
-    font-variation-settings: "GRAD" 46, "ROND" 94, "slnt" 0;
+.object-sprite {
+  align-self: center;
+  width: 96px;
+  height: 96px;
+  image-rendering: pixelated;
 }
 
-.object-sprite{
-    align-self: center;
+.object-name {
+  font-size: 12pt;
+  color: #000;
+  font-variation-settings:
+    "wdth" 80,
+    "GRAD" 46,
+    "ROND" 94;
+  align-self: flex-start;
 }
 
-.object-name{
-    font-size: 12pt;
-    color: #000;
-    font-family: "Google Sans Flex";
-    font-style: normal;
-    font-weight: 300;
-    line-height: normal;
-    font-weight: normal;
-    align-self: flex-start;
-    font-stretch: 80%;
-    font-variation-settings: "GRAD" 46, "ROND" 94, "slnt" 0;
+@media (max-width: 480px) {
+  main {
+    padding: 20px 12px 48px;
+  }
+
+  .container {
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 8px;
+  }
 }
