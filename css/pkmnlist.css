@@ -220,3 +220,14 @@ main h1{
     color: #1C0081;
     cursor: pointer;
 }
+
+@media (max-width: 480px) {
+  main {
+    padding: 20px 12px 48px;
+  }
+
+  .container {
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 8px;
+  }
+}
