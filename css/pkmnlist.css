@@ -2,6 +2,46 @@
     box-sizing: border-box;
 }
 
+:root {
+    --type-normal:   #a8a77a;
+    --type-fire:     #ee8130;
+    --type-water:    #6390f0;
+    --type-electric: #f7d02c;
+    --type-grass:    #7ac74c;
+    --type-ice:      #96d9d6;
+    --type-fighting: #c22e28;
+    --type-poison:   #a33ea1;
+    --type-ground:   #e2bf65;
+    --type-flying:   #a98ff3;
+    --type-psychic:  #f95587;
+    --type-bug:      #a6b91a;
+    --type-rock:     #b6a136;
+    --type-ghost:    #735797;
+    --type-dragon:   #6f35fc;
+    --type-dark:     #705746;
+    --type-steel:    #b7b7ce;
+    --type-fairy:    #d685ad;
+}
+
+.type-normal   { --base: var(--type-normal); }
+.type-fire     { --base: var(--type-fire); }
+.type-water    { --base: var(--type-water); }
+.type-electric { --base: var(--type-electric); }
+.type-grass    { --base: var(--type-grass); }
+.type-ice      { --base: var(--type-ice); }
+.type-fighting { --base: var(--type-fighting); }
+.type-poison   { --base: var(--type-poison); }
+.type-ground   { --base: var(--type-ground); }
+.type-flying   { --base: var(--type-flying); }
+.type-psychic  { --base: var(--type-psychic); }
+.type-bug      { --base: var(--type-bug); }
+.type-rock     { --base: var(--type-rock); }
+.type-ghost    { --base: var(--type-ghost); }
+.type-dragon   { --base: var(--type-dragon); }
+.type-dark     { --base: var(--type-dark); }
+.type-steel    { --base: var(--type-steel); }
+.type-fairy    { --base: var(--type-fairy); }
+
 body{
     font-family: "Google Sans Flex", serif;
     margin: 0;
@@ -28,6 +68,24 @@ main h1{
     margin: 100px 0;
 }
 
+.layout{
+    display: flex;
+    align-self: flex-end;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+#grid{
+    width: 18px;
+    height: 18px;
+}
+
+#list{
+    width: 18px;
+    height: 18px;
+}
+
+
 .container{
     display: grid;
     max-width: 100%;
@@ -36,6 +94,7 @@ main h1{
 }
 
 .object{
+    text-decoration: none;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -51,37 +110,113 @@ main h1{
 }
 
 .object p{
-    margin: 0;
-    padding: 0;
     text-transform: capitalize;
 }
 
 .object-number{
-    font-size: 10pt;
+    margin: 0;
+    padding: 0;
+    align-self: flex-start;
+
     color: #000;
+    font-size: 10pt;
     font-family: "Google Sans Flex";
     font-style: normal;
     font-weight: 300;
     line-height: normal;
     font-weight: normal;
-    align-self: flex-start;
-    font-stretch: 58%;
-    font-variation-settings: "GRAD" 46, "ROND" 94, "slnt" 0;
+    font-weight: 456;
+    font-variation-settings:
+        "wdth" 58,
+        "GRAD" 46,
+        "ROND" 94;
 }
 
 .object-sprite{
     align-self: center;
 }
 
+.object-info{
+    display: flex;
+    flex-direction: row;
+
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
 .object-name{
-    font-size: 12pt;
+    margin: 0;
+    padding: 0;
+
     color: #000;
+    font-size: 16pt;
     font-family: "Google Sans Flex";
     font-style: normal;
-    font-weight: 300;
+    font-weight: 500;
     line-height: normal;
     font-weight: normal;
-    align-self: flex-start;
-    font-stretch: 80%;
-    font-variation-settings: "GRAD" 46, "ROND" 94, "slnt" 0;
+    font-variation-settings:
+        "wdth" 58,
+        "GRAD" 46,
+        "ROND" 94;
+}
+
+.object-types{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+[class^="type"]{
+    padding: 4px 6px;
+    margin: 0;
+    border-radius: 8px;
+    
+    background-color: var(--base);
+    color: white;
+    
+    font-size: 10pt;
+    font-family: "Google Sans Flex";
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    font-variation-settings:
+        "wdth" 58,
+        "GRAD" 46,
+        "ROND" 94;
+}
+
+#plus{
+    padding: 8px 12px;
+    margin: 50px 0;
+
+    border-radius: 8px;
+    border: 1px solid #767285;
+    background: #FFF;
+    
+    font-size: 12pt;
+    font-family: "Google Sans Flex";
+    font-style: italic;
+    font-weight: 500;
+    line-height: normal;
+    font-weight: normal;
+    align-self: center;
+    color: #767285;
+    font-variation-settings:
+    "wdth" 70,
+    "GRAD" 46,
+    "ROND" 94;
+}
+
+#plus:hover{
+    padding: 8px 12px;
+    margin: 50px 0;
+    
+    border: 1px solid #1C0081;
+    border-radius: 8px;
+    background: #FFF;
+    
+    color: #1C0081;
+    cursor: pointer;
 }

@@ -1,48 +1,62 @@
-
 let container = document.querySelector(".container");
+let charger = document.getElementById("plus");
+let offset = 0;
+const limit = 300;
 
 
-// récupère tous les éléments d'un type donné (ne fonctionne pas pour certains types)
-async function fetchElement(type, limit) {
-  const url = 'https://pokeapi.co/api/v2/' + type + '/?limit=' + limit;
-  const options = {method: 'GET', };
+
+async function afficherPokemon() {
+  const url = 'https://pokeapi.co/api/v2/pokemon/?limit=' + limit + "&offset=" + offset;
 
   try {
-    const response = await fetch(url, options);
-    const data = await response.json();
+    const response = await fetch(url);
+    const liste = await response.json();
 
-    console.log(data);
+    const promises = liste.results.map( element => fetch(element.url));
+    const new_response = await Promise.all(promises);
+    console.log(new_response);
+
+    const pokemon_promise = new_response.map( element => element.json());
+    const listes = await Promise.all(pokemon_promise);
+
+    let html = '';
     
-    // boucle pour afficher le nom des éléments à l'écran
-    for(const element of data.results){
-      let sprite = '';
-      const new_response = await fetch(element.url, options);
-      const object_data = await new_response.json();
+    for (const pokemon of listes) {
 
-      //affiche un sprite si on demande la liste des pokémons
-      if(type == "pokemon"){
-        sprite = `
+    let typesHtml = '';
+
+    for (const t of pokemon.types) {
+      typesHtml += `<p class='type type-${t.type.name}'>${t.type.name}</p>`;
+    }
+
+    html += `
+      <a class='object' href='pokemondetail.html?id=${pokemon.id}'>
+        <p class='object-number'>No. ${pokemon.id}</p>
         <img class='object-sprite'
-        src='${object_data.sprites.front_default}'
-        alt='${object_data.name}'
-        loading='lazy'>`;
-      }
-      
-      container.innerHTML += `
-      <div class='object'>
-      <p class='object-number'>No. ${object_data.id}</p>
-        ${sprite}
-        <p class='object-name'>${object_data.name}</p>
+            src='${pokemon.sprites.front_default}'
+            alt='${pokemon.name}'
+            loading='lazy'>
+        <div class='object-info'>
+          <p class='object-name'>${pokemon.name}</p>
+          <div class='object-types'>
+            ${typesHtml}
+          </div>
         </div>
-        `;
-
-        console.log(object_data);
-      }
+      </a>
+    `;
       
+    } 
+    container.insertAdjacentHTML("beforeend", html);
+    
   } catch (error) {
     console.error(error);
   }
 }
 
-// on fetch des pokémons
-fetchElement("pokemon", 200);
+charger.addEventListener("click", () => {
+  offset += limit;
+  console.log("click event occurred");
+  afficherPokemon(200, offset);
+});
+
+afficherPokemon(200, 0);
