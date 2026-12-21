@@ -1,7 +1,3 @@
-*{
-    box-sizing: border-box;
-}
-
 :root {
     --type-normal:   #a8a77a;
     --type-fire:     #ee8130;
@@ -41,31 +37,41 @@
 .type-dark     { --base: var(--type-dark); }
 .type-steel    { --base: var(--type-steel); }
 .type-fairy    { --base: var(--type-fairy); }
-
-body{
-    font-family: "Google Sans Flex", serif;
-    margin: 0;
+  
+  
+main h1 {
+  width: fit-content;
+  color: #000;
+  font-size: 32px;
+  font-weight: 456;
+  font-variation-settings:
+    "wdth" 58,
+    "GRAD" 46,
+    "ROND" 94;
+  align-self: center;
+  margin: 24px 0 40px;
 }
 
-main{
-    display: flex;
-    flex-direction: column;
-    max-width: 75%;
-    padding: 50px;
-    margin: auto;
+.container {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
 }
 
-main h1{
-    width: fit-content;
-    color: #000;
-    font-size: 30.02px;
-    font-style: normal;
-    font-weight: 456;
-    line-height: normal;
-    font-stretch: 58%;
-    font-variation-settings: "GRAD" 46, "ROND" 94, "slnt" 0;
-    align-self: center;
-    margin: 100px 0;
+.object {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  row-gap: 8px;
+  overflow: hidden;
+  padding: 12px;
+  background-color: white;
+  border: solid 1px rgb(216, 216, 216);
+  border-radius: 10px;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s ease;
 }
 
 .layout{
@@ -109,31 +115,40 @@ main h1{
     min-width: 96px;
 }
 
-.object p{
-    text-transform: capitalize;
+.object:hover {
+  border-color: #c81e32;
 }
 
-.object-number{
-    margin: 0;
-    padding: 0;
-    align-self: flex-start;
-
-    color: #000;
-    font-size: 10pt;
-    font-family: "Google Sans Flex";
-    font-style: normal;
-    font-weight: 300;
-    line-height: normal;
-    font-weight: normal;
-    font-weight: 456;
-    font-variation-settings:
-        "wdth" 58,
-        "GRAD" 46,
-        "ROND" 94;
+.object p {
+  margin: 0;
+  padding: 0;
+  text-transform: capitalize;
 }
 
-.object-sprite{
-    align-self: center;
+.object-number {
+  font-size: 10pt;
+  color: #666;
+  font-variation-settings:
+    "wdth" 58,
+    "GRAD" 46,
+    "ROND" 94;
+  align-self: flex-start;
+}
+
+.object-sprite {
+  align-self: center;
+  width: 96px;
+  height: 96px;
+  image-rendering: pixelated;
+}
+
+.object-name {
+  font-size: 12pt;
+  color: #000;
+  font-variation-settings:
+    "wdth" 80,
+    "GRAD" 46,
+    "ROND" 94;
 }
 
 .object-info{
@@ -142,23 +157,6 @@ main h1{
 
     justify-content: space-between;
     align-items: flex-end;
-}
-
-.object-name{
-    margin: 0;
-    padding: 0;
-
-    color: #000;
-    font-size: 16pt;
-    font-family: "Google Sans Flex";
-    font-style: normal;
-    font-weight: 500;
-    line-height: normal;
-    font-weight: normal;
-    font-variation-settings:
-        "wdth" 58,
-        "GRAD" 46,
-        "ROND" 94;
 }
 
 .object-types{
@@ -185,40 +183,6 @@ main h1{
         "wdth" 58,
         "GRAD" 46,
         "ROND" 94;
-}
-
-#plus{
-    padding: 8px 12px;
-    margin: 50px 0;
-
-    border-radius: 8px;
-    border: 1px solid #767285;
-    background: #FFF;
-    
-    font-size: 12pt;
-    font-family: "Google Sans Flex";
-    font-style: italic;
-    font-weight: 500;
-    line-height: normal;
-    font-weight: normal;
-    align-self: center;
-    color: #767285;
-    font-variation-settings:
-    "wdth" 70,
-    "GRAD" 46,
-    "ROND" 94;
-}
-
-#plus:hover{
-    padding: 8px 12px;
-    margin: 50px 0;
-    
-    border: 1px solid #1C0081;
-    border-radius: 8px;
-    background: #FFF;
-    
-    color: #1C0081;
-    cursor: pointer;
 }
 
 @media (max-width: 480px) {
