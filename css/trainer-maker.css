@@ -1,37 +1,10 @@
-body {
-  min-height: 100vh;
-  font-family: "Google Sans Flex", system-ui, sans-serif;
-}
-
 .carte {
   --base: #c81e32;
   --fonce: #a6192a;
-  position: relative;
-  width: 100%;
-  min-height: 100vh;
-  overflow: hidden;
 }
 
 .entete {
-  position: relative;
   height: 310px;
-  background: var(--base);
-}
-
-.entete::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  background: linear-gradient(
-    120deg,
-    #dcdcdc 0 9%,
-    var(--fonce) 9% 28%,
-    transparent 28%
-  );
 }
 
 .type-icone {
@@ -79,17 +52,9 @@ body {
 }
 
 .corps {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  margin-top: -35px;
-  border-radius: 35px 35px 0 0;
-  background: white;
   padding: 104px 72px 80px;
-  display: grid;
   grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
   gap: 72px;
-  align-items: start;
 }
 
 .infos-dresseur,
