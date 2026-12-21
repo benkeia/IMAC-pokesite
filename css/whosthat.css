@@ -17,18 +17,21 @@
     filter: brightness(0);
 }
 
-div {
+#jeu,
+#image,
+#reponse,
+.ecrit {
     display: grid;
     place-items: center;
 }
 
-button {
+#propal button {
     background-color: white;
     width: 150px;
     height: 60px;
     font-size: 1.25rem;
 }
 
-ul {
+#propal {
     list-style-type: none;
 }

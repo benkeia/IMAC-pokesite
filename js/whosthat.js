@@ -1,7 +1,15 @@
-let pokemon = Math.floor((Math.random() * 151));
-let id1 = Math.floor((Math.random() * 151) + 1);
-let id2 = Math.floor((Math.random() * 151) + 1);
-let id3 = Math.floor((Math.random() * 151) + 1);
+let pokemon = Math.floor(Math.random() * 151) + 1;
+let ids = [pokemon];
+while (ids.length < 4) {
+  const randomId = Math.floor(Math.random() * 151) + 1;
+  if (!ids.includes(randomId)) {
+    ids.push(randomId);
+  }
+}
+let id1 = ids[1];
+let id2 = ids[2];
+let id3 = ids[3];
+let bonnerep = "";
 
 const url = `https://pokeapi.co/api/v2/pokemon/${pokemon}`;
 const options = { method: 'GET' };
@@ -50,7 +58,7 @@ function Vrai(boutton) {
   else {
     console.log("mauvaise reponse")
     boutton.style.backgroundColor = "#EB0800"
-    document.querySelector("#comment").textContent = `Dommage! C'était ${bonnerep}, réessaies dans quelques instants`
+    document.querySelector("#comment").textContent = `Dommage! C'était ${bonnerep}, réessaie dans quelques instants`
   }
   setTimeout(() => {
     location.reload();
