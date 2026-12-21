@@ -37,16 +37,8 @@
 .type-dark     { --base: var(--type-dark); }
 .type-steel    { --base: var(--type-steel); }
 .type-fairy    { --base: var(--type-fairy); }
-
-main {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  max-width: 1100px;
-  padding: 32px 20px 64px;
-  margin: 0 auto;
-}
-
+  
+  
 main h1 {
   width: fit-content;
   color: #000;
@@ -128,6 +120,8 @@ main h1 {
 }
 
 .object p {
+  margin: 0;
+  padding: 0;
   text-transform: capitalize;
 }
 
@@ -176,10 +170,10 @@ main h1 {
     padding: 4px 6px;
     margin: 0;
     border-radius: 8px;
-
+    
     background-color: var(--base);
     color: white;
-
+    
     font-size: 10pt;
     font-family: "Google Sans Flex";
     font-style: normal;
