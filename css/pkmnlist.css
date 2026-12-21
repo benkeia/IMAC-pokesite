@@ -8,6 +8,8 @@ body{
 }
 
 main{
+    display: flex;
+    flex-direction: column;
     max-width: 75%;
     padding: 50px;
     margin: auto;
@@ -15,7 +17,15 @@ main{
 
 main h1{
     width: fit-content;
-    font-weight: 500;
+    color: #000;
+    font-size: 30.02px;
+    font-style: normal;
+    font-weight: 456;
+    line-height: normal;
+    font-stretch: 58%;
+    font-variation-settings: "GRAD" 46, "ROND" 94, "slnt" 0;
+    align-self: center;
+    margin: 100px 0;
 }
 
 .container{
@@ -48,6 +58,15 @@ main h1{
 
 .object-number{
     font-size: 10pt;
+    color: #000;
+    font-family: "Google Sans Flex";
+    font-style: normal;
+    font-weight: 300;
+    line-height: normal;
+    font-weight: normal;
+    align-self: flex-start;
+    font-stretch: 58%;
+    font-variation-settings: "GRAD" 46, "ROND" 94, "slnt" 0;
 }
 
 .object-sprite{
@@ -56,6 +75,13 @@ main h1{
 
 .object-name{
     font-size: 12pt;
+    color: #000;
+    font-family: "Google Sans Flex";
+    font-style: normal;
+    font-weight: 300;
+    line-height: normal;
     font-weight: normal;
     align-self: flex-start;
+    font-stretch: 80%;
+    font-variation-settings: "GRAD" 46, "ROND" 94, "slnt" 0;
 }
