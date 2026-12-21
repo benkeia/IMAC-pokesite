@@ -7,6 +7,8 @@ const types = document.getElementById("types");
 const mesures = document.getElementById("mesures");
 const description = document.getElementById("description");
 const attaquesListe = document.getElementById("attaques-liste");
+const btnVoirPlus = document.getElementById("btn-voir-plus");
+let indexAttaques = 0;
 
 const nomsTypes = {
   normal: "Normal",
@@ -30,10 +32,12 @@ const nomsTypes = {
 };
 
 async function chargerAttaques(pokemon) {
-  attaquesListe.innerHTML = "";
+  const lot = pokemon.moves.slice(indexAttaques, indexAttaques + 10);
+  btnVoirPlus.disabled = true;
+  btnVoirPlus.textContent = "Chargement...";
 
   try {
-    for (const entree of pokemon.moves) {
+    for (const entree of lot) {
       const reponse = await fetch(entree.move.url);
       if (!reponse.ok) {
         throw new Error("Erreur PokéAPI attaque");
@@ -45,7 +49,8 @@ async function chargerAttaques(pokemon) {
 
       const typeAttaque = document.createElement("span");
       typeAttaque.classList.add("attaque-type", "type-" + attaque.type.name);
-      typeAttaque.textContent = nomsTypes[attaque.type.name] || attaque.type.name;
+      typeAttaque.textContent =
+        nomsTypes[attaque.type.name] || attaque.type.name;
 
       const nomAttaque = document.createElement("strong");
       const nomFrancais = attaque.names.find(function (entree) {
@@ -65,10 +70,20 @@ async function chargerAttaques(pokemon) {
       ligne.append(typeAttaque, nomAttaque, precision, puissance);
       attaquesListe.appendChild(ligne);
     }
+
+    indexAttaques += lot.length;
+    if (indexAttaques >= pokemon.moves.length) {
+      btnVoirPlus.style.display = "none";
+    } else {
+      btnVoirPlus.disabled = false;
+      btnVoirPlus.textContent = "Voir plus";
+    }
   } catch {
     const erreur = document.createElement("li");
     erreur.textContent = "Impossible de charger les attaques.";
     attaquesListe.appendChild(erreur);
+    btnVoirPlus.disabled = false;
+    btnVoirPlus.textContent = "Voir plus";
   }
 }
 
@@ -89,14 +104,17 @@ function afficherPokemon(pokemon, desc) {
   pokemon.types.forEach(function (typePokemon) {
     const badge = document.createElement("li");
     badge.classList.add("type", "type-" + typePokemon.type.name);
-    badge.textContent = nomsTypes[typePokemon.type.name] || typePokemon.type.name;
+    badge.textContent =
+      nomsTypes[typePokemon.type.name] || typePokemon.type.name;
     types.appendChild(badge);
   });
 
   carte.dataset.type = pokemon.types[0].type.name;
   typeIcone.src = "assets/icons/types/" + carte.dataset.type + ".svg";
 
-  const numeroGen = desc.generation.name.replace("generation-", "").toUpperCase();
+  const numeroGen = desc.generation.name
+    .replace("generation-", "")
+    .toUpperCase();
 
   mesures.textContent =
     "Génération " +
@@ -136,6 +154,9 @@ function afficherPokemon(pokemon, desc) {
   createRadarChart(svg, statistiques, couleurType);
 
   chargerAttaques(pokemon);
+  btnVoirPlus.addEventListener("click", function () {
+    chargerAttaques(pokemon);
+  });
 }
 
 async function chargerPokemon(nomPokemon) {
@@ -158,5 +179,5 @@ async function chargerPokemon(nomPokemon) {
 }
 
 const params = new URLSearchParams(window.location.search);
-const idPokemon = params.get("id") || "6";
+const idPokemon = params.get("id") || "1";
 chargerPokemon(idPokemon);
