@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quel est ce Pokémon ? - Pokésite</title>
+  <link
+    rel="icon"
+    type="image/png"
+    href="assets/icons/favicon/pikachu-walk-0.png"
+  />
+  <script src="js/favicon.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght,GRAD,ROND@6..144,25..151,100..1000,-50..150,0..100&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/header.css" />
+  <link rel="stylesheet" href="css/whosthat.css" />
+  <script src="js/header.js" defer></script>
+  <script src="js/whosthat.js" defer></script>
+</head>
+
+<body>
+  <header>
+    <a href="index.html" class="header-brand">
+      <img src="assets/icons/logo/pokeball_logo.svg" alt="" />
+      <span>pokésite</span>
+    </a>
+    <button class="burger-btn" aria-label="Menu" aria-expanded="false">
+      ☰
+    </button>
+    <nav>
+      <ul>
+        <li>
+          <a href="index.html">
+            <img
+              src="assets/icons/header/pokedex.svg"
+              alt=""
+              class="nav-icon"
+            />
+            Pokédex
+          </a>
+        </li>
+        <!--
+        <li>
+          <a href="berries.html">
+            <img
+              src="assets/icons/header/objets.svg"
+              alt=""
+              class="nav-icon"
+            />
+            Objets
+          </a>
+        </li>
+        -->
+        <li>
+          <a href="whosthat.html">
+            <img src="assets/icons/header/quiz.svg" alt="" class="nav-icon" />
+            Quel est ce Pokémon ?
+          </a>
+        </li>
+        <li>
+          <a href="trainer-maker.html">
+            <img
+              src="assets/icons/header/dresseur.svg"
+              alt=""
+              class="nav-icon"
+            />
+            Créer un dresseur
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="jeu">
+    <section id="boite1" class="ecrit">
+      <h1>Quel est ce Pokémon ?</h1>
+    </section>
+
+    <figure id="image">
+      <img id="pokemon-img" alt="Silhouette du Pokémon" />
+    </figure>
+
+    <section id="reponse" class="ecrit">
+      <h2>Réponses possibles</h2>
+      <ul id="propal">
+        <li><button onclick="Vrai(this)" type="button">Nom 1</button></li>
+        <li><button onclick="Vrai(this)" type="button">Nom 2</button></li>
+        <li><button onclick="Vrai(this)" type="button">Nom 3</button></li>
+        <li><button onclick="Vrai(this)" type="button">Nom 4</button></li>
+      </ul>
+
+      <p id="comment">Clique sur une réponse</p>
+    </section>
+  </main>
+  <footer>
+    <p>
+      Pokésite - Projet
+      <a href="https://www.ingenieur-imac.fr/" target="_blank" rel="noopener">IMAC</a>
+      ·
+      <a href="https://github.com/benkeia/IMAC-pokesite" target="_blank" rel="noopener">GitHub</a>
+      · Données fournies par
+      <a href="https://pokeapi.co" target="_blank" rel="noopener">PokéAPI</a>
+    </p>
+  </footer>
+</body>
+
+</html>
