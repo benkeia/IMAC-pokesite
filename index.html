@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,7 +10,7 @@
       href="assets/icons/favicon/pikachu-walk-0.png"
     />
     <script src="js/favicon.js" defer></script>
-    <script src="js/script.js"></script>
+    <script src="js/script.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -19,6 +19,7 @@
     />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/header.css" />
+    <link rel="stylesheet" href="css/pkmnlist.css" />
     <script src="js/header.js" defer></script>
   </head>
   <body>
@@ -42,6 +43,7 @@
               Pokédex
             </a>
           </li>
+          <!--
           <li>
             <a href="berries.html">
               <img
@@ -52,6 +54,7 @@
               Objets
             </a>
           </li>
+          -->
           <li>
             <a href="whosthat.html">
               <img src="assets/icons/header/quiz.svg" alt="" class="nav-icon" />
@@ -67,7 +70,10 @@
         </ul>
       </nav>
     </header>
-    <main><!-- CONTENU DE LA PAGE --></main>
+    <main>
+      <h1>Pokédex National</h1>
+      <section class="container" aria-label="Liste des Pokémon"></section>
+    </main>
     <footer>
       <p>
         Pokésite - Projet
