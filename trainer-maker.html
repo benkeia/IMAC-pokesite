@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Créer mon dresseur - Pokésite</title>
+    <link
+      rel="icon"
+      type="image/png"
+      href="assets/icons/favicon/pikachu-walk-0.png"
+    />
+    <script src="js/favicon.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght,GRAD,ROND@6..144,25..151,100..1000,-50..150,0..100&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/trainer-maker.css" />
+    <link rel="stylesheet" href="css/header.css" />
+    <script src="js/header.js" defer></script>
+    <script src="js/trainer-maker.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a href="index.html" class="header-brand">
+        <img src="assets/icons/logo/pokeball_logo.svg" alt="" />
+        <span>pokésite</span>
+      </a>
+      <button class="burger-btn" aria-label="Menu" aria-expanded="false">
+        ☰
+      </button>
+      <nav>
+        <ul>
+          <li>
+            <a href="index.html">
+              <img
+                src="assets/icons/header/pokedex.svg"
+                alt=""
+                class="nav-icon"
+              />
+              Pokédex
+            </a>
+          </li>
+          <li>
+            <a href="berries.html">
+              <img
+                src="assets/icons/header/objets.svg"
+                alt=""
+                class="nav-icon"
+              />
+              Objets
+            </a>
+          </li>
+          <li>
+            <a href="whosthat.html">
+              <img src="assets/icons/header/quiz.svg" alt="" class="nav-icon" />
+              Quel est ce Pokémon ?
+            </a>
+          </li>
+          <li>
+            <a href="trainer-maker.html">
+              <img
+                src="assets/icons/header/dresseur.svg"
+                alt=""
+                class="nav-icon"
+              />
+              Créer un dresseur
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <main class="carte">
+      <div class="entete">
+        <img
+          class="type-icone"
+          src="assets/icons/logo/pokeball_watermark.svg"
+          alt=""
+        />
+        <p class="entete-titre">Dresseur</p>
+      </div>
+
+      <figure class="pokemon">
+        <img
+          id="layer-base"
+          src="assets/trainer-maker/front/male/base/base-light.png"
+          alt=""
+        />
+        <img
+          id="layer-bottoms"
+          src="assets/trainer-maker/front/male/bottoms/jeans-navy.png"
+          alt=""
+        />
+        <img
+          id="layer-tops"
+          src="assets/trainer-maker/front/male/tops/hoodie-red.png"
+          alt=""
+        />
+        <img
+          id="layer-hair"
+          src="assets/trainer-maker/front/male/hair/1-black.png"
+          alt=""
+        />
+        <img
+          id="layer-hats"
+          src="assets/trainer-maker/front/male/hats/beanie-black.png"
+          alt=""
+        />
+      </figure>
+
+      <div class="corps">
+        <section class="infos-dresseur" aria-label="Aperçu du dresseur">
+          <h1 class="nom">Créer mon dresseur</h1>
+
+          <label class="section-label" for="trainer-name">Nom</label>
+          <input
+            type="text"
+            id="trainer-name"
+            class="name-input"
+            placeholder="Sacha..."
+            maxlength="14"
+          />
+
+          <div class="gender-switch">
+            <button type="button" data-gender="male">Masculin</button>
+            <button type="button" data-gender="female">Féminin</button>
+          </div>
+
+          <p class="section-label">Peau</p>
+          <div class="skin-swatches" id="skin-swatches"></div>
+
+          <div class="actions-row">
+            <button type="button" onclick="aleatoire()">Aléatoire</button>
+            <button type="button" class="btn-export" onclick="exporterPng()">
+              Exporter...
+            </button>
+          </div>
+        </section>
+
+        <section class="perso-carte" aria-label="Personnalisation">
+          <nav aria-label="Catégories">
+            <button type="button" data-cat="hair">Cheveux</button>
+            <button type="button" data-cat="hats">Chapeaux</button>
+            <button type="button" data-cat="tops">Hauts</button>
+            <button type="button" data-cat="bottoms">Bas</button>
+          </nav>
+
+          <div id="assets-grid"></div>
+
+          <div class="color-section">
+            <p class="section-label">Couleur</p>
+            <div class="color-swatches" id="color-swatches"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
