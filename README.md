@@ -22,10 +22,10 @@ Cela fonctionne également avec l'extension **Live Server** de VS Code ou avec *
 
 ## Pages du site
 
-- `index.html` — Pokédex (liste des Pokémon triés et filtrés)
-- `pokemondetail.html?id=1` — Fiche détaillée d'un Pokémon (numéro, artwork officiel, nom, description…)
-- `trainer-maker.html` — Créateur de Sprite de dresseur Pokémon
-- `whosthat.html` — Quiz « Who's that Pokémon ? »
+- `index.html` - Pokédex (liste des Pokémon triés et filtrés)
+- `pokemondetail.html?id=1` - Fiche détaillée d'un Pokémon (numéro, artwork officiel, nom, description…)
+- `trainer-maker.html` - Créateur de Sprite de dresseur Pokémon
+- `whosthat.html` - Quiz « Who's that Pokémon ? »
 
 ## Ressources utilisées
 
